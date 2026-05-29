@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://clearhowguide.com/en/contact/
+    about: Please do not report security vulnerabilities in public issues.
+  - name: ClearHowGuide contact
+    url: https://clearhowguide.com/en/contact/
+    about: Contact ClearHowGuide for privacy or website-related questions.
