@@ -1,32 +1,37 @@
 # 🔐 Private Password Checker
 
-A privacy-first password strength checker used by ClearHowGuide.
+**A privacy-first password strength checker used by [ClearHowGuide](https://clearhowguide.com).**
 
-Live demo:
-https://clearhowguide.com/en/security/create-a-strong-password/#private-password-strength-checker
-
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Privacy First](https://img.shields.io/badge/privacy-first-brightgreen.svg)
 ![No Tracking](https://img.shields.io/badge/tracking-none-success.svg)
 ![Password Storage](https://img.shields.io/badge/password%20storage-none-success.svg)
 
 ---
 
-## ✨ What is this?
+## ✨ Live demo
 
-Private Password Checker is a small, privacy-first password strength checker.
+Try the checker here:
 
-It helps users understand whether a password pattern is weak, predictable, too short, or stronger than average.
+👉 **https://clearhowguide.com/en/security/create-a-strong-password/#private-password-strength-checker**
+
+---
+
+## 🧭 What is this?
+
+**Private Password Checker** is a small, privacy-first password strength checker.
+
+It helps users understand whether a password pattern is weak, predictable, too short, reused-looking, or stronger than average.
 
 The tool gives educational feedback about:
 
-- password length;
-- character types;
-- repeated characters;
-- common words and predictable patterns;
-- date-like patterns;
-- estimated offline crack time;
-- practical improvement suggestions.
+- 🔢 password length;
+- 🔡 character types;
+- 🔁 repeated characters;
+- 🧩 common words and predictable patterns;
+- 📅 date-like patterns;
+- ⏳ estimated offline crack time;
+- ✅ practical improvement suggestions.
 
 ---
 
@@ -34,23 +39,23 @@ The tool gives educational feedback about:
 
 This project is designed around one simple promise:
 
-Your password should not leave your browser.
+> **Your password should not leave your browser.**
 
 The checker is designed to avoid:
 
-- sending the typed password to ClearHowGuide;
-- saving the typed password in localStorage;
-- saving the typed password in sessionStorage;
-- using IndexedDB;
-- using cookies;
-- calling fetch from the checker component;
-- using navigator.sendBeacon;
-- sending analytics events with the password;
-- logging the password to the console.
+- ❌ sending the typed password to ClearHowGuide;
+- ❌ saving the typed password in `localStorage`;
+- ❌ saving the typed password in `sessionStorage`;
+- ❌ using `IndexedDB`;
+- ❌ using cookies;
+- ❌ calling `fetch()` from the checker component;
+- ❌ using `navigator.sendBeacon`;
+- ❌ sending analytics events with the password;
+- ❌ logging the password to the console.
 
 The checker runs locally in the browser and displays the result on the page.
 
-For maximum safety, users should still test a similar password pattern instead of typing a real password they already use.
+> For maximum safety, users should still test a similar password pattern instead of typing a real password they already use.
 
 ---
 
@@ -58,19 +63,23 @@ For maximum safety, users should still test a similar password pattern instead o
 
 Many password strength tools still encourage outdated habits like:
 
-Add one uppercase letter, one number, and one symbol.
+<pre><code>Add one uppercase letter, one number, and one symbol.</code></pre>
 
 That is not enough.
 
-A password like P@ssw0rd! uses uppercase, lowercase, numbers, and symbols, but it is still predictable.
+A password like this can still be weak:
+
+<pre><code>P@ssw0rd!</code></pre>
+
+It uses uppercase, lowercase, numbers, and symbols — but it is still predictable.
 
 This checker is designed to teach better habits:
 
-- use long passwords;
-- use unique passwords for every important account;
-- avoid common words, names, dates, and keyboard patterns;
-- use a password manager;
-- enable MFA or 2FA when available.
+- ✅ use long passwords;
+- ✅ use unique passwords for every important account;
+- ✅ avoid common words, names, dates, and keyboard patterns;
+- ✅ use a password manager;
+- ✅ enable MFA or 2FA when available.
 
 ---
 
@@ -78,13 +87,13 @@ This checker is designed to teach better habits:
 
 | Area | What the checker looks for |
 |---|---|
-| Length | Whether the password is short or closer to a safer length |
-| Character types | Lowercase, uppercase, numbers, symbols, spaces, Unicode |
-| Common patterns | Simple sequences, common words, repeated characters |
-| Date-like patterns | Years or date-like structures |
-| zxcvbn-ts analysis | Dictionary words, keyboard patterns, repeated patterns, sequences |
-| Estimated crack time | Educational offline cracking estimate |
-| Suggestions | Practical advice to improve the password |
+| **Length** | Whether the password is short or closer to a safer length |
+| **Character types** | Lowercase, uppercase, numbers, symbols, spaces, Unicode |
+| **Common patterns** | Simple sequences, common words, repeated characters |
+| **Date-like patterns** | Years or date-like structures |
+| **zxcvbn-ts analysis** | Dictionary words, keyboard patterns, repeated patterns, sequences |
+| **Estimated crack time** | Educational offline cracking estimate |
+| **Suggestions** | Practical advice to improve the password |
 
 ---
 
@@ -92,13 +101,13 @@ This checker is designed to teach better habits:
 
 This project uses:
 
-- Astro component source;
-- vanilla browser JavaScript;
-- zxcvbn-ts for password strength estimation.
+- ⚡ Astro component source;
+- 🧩 vanilla browser JavaScript;
+- 🔐 `zxcvbn-ts` for password strength estimation.
 
 Main source file:
 
-src/PasswordStrengthChecker.astro
+<pre><code>src/PasswordStrengthChecker.astro</code></pre>
 
 ---
 
@@ -106,7 +115,7 @@ src/PasswordStrengthChecker.astro
 
 Run:
 
-npm install
+<pre><code>npm install</code></pre>
 
 ---
 
@@ -114,12 +123,12 @@ npm install
 
 Run:
 
-npm run check
+<pre><code>npm run check</code></pre>
 
 This runs:
 
-- npm run source:check
-- npm run privacy:check
+- `npm run source:check`
+- `npm run privacy:check`
 
 The privacy check verifies that the checker component does not contain direct usage of:
 
@@ -136,18 +145,18 @@ The privacy check verifies that the checker component does not contain direct us
 
 The repository includes a simple privacy check script:
 
-scripts/privacy-check.mjs
+<pre><code>scripts/privacy-check.mjs</code></pre>
 
 It checks the component source for these forbidden patterns:
 
-- localStorage
-- sessionStorage
-- indexedDB
-- document.cookie
-- fetch(
-- navigator.sendBeacon
-- umami.track
-- console.log
+<pre><code>localStorage
+sessionStorage
+indexedDB
+document.cookie
+fetch(
+navigator.sendBeacon
+umami.track
+console.log</code></pre>
 
 This does not replace a full security audit, but it helps prevent accidental regressions.
 
@@ -169,40 +178,52 @@ Real password cracking difficulty depends on many factors:
 - attacker hardware;
 - whether the password is reused elsewhere.
 
-Do not treat any score as unhackable.
+> Do not treat any score as **unhackable**.
 
 ---
 
 ## 🗂️ Repository structure
 
-private-password-checker/
-  .github/
-    ISSUE_TEMPLATE/
-      bug_report.md
-      config.yml
-      feature_request.md
-    PULL_REQUEST_TEMPLATE.md
-  src/
-    PasswordStrengthChecker.astro
-  scripts/
-    privacy-check.mjs
-  README.md
-  PRIVACY.md
-  SECURITY.md
-  CONTRIBUTING.md
-  CODE_OF_CONDUCT.md
-  SUPPORT.md
-  CHANGELOG.md
-  LICENSE
-  package.json
+<pre><code>private-password-checker/
+├─ .github/
+│  ├─ ISSUE_TEMPLATE/
+│  │  ├─ bug_report.md
+│  │  ├─ config.yml
+│  │  └─ feature_request.md
+│  └─ PULL_REQUEST_TEMPLATE.md
+├─ scripts/
+│  └─ privacy-check.mjs
+├─ src/
+│  └─ PasswordStrengthChecker.astro
+├─ CHANGELOG.md
+├─ CODE_OF_CONDUCT.md
+├─ CONTRIBUTING.md
+├─ LICENSE
+├─ PRIVACY.md
+├─ README.md
+├─ SECURITY.md
+├─ SUPPORT.md
+├─ package-lock.json
+└─ package.json</code></pre>
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome if they improve privacy, accessibility, security, clarity, or maintainability.
+Contributions are welcome if they improve:
 
-Please read CONTRIBUTING.md before opening a pull request.
+- 🔒 privacy;
+- 🛡️ security;
+- ♿ accessibility;
+- 🧠 feedback quality;
+- 🧾 documentation clarity;
+- 🧹 maintainability.
+
+Please read:
+
+👉 **[CONTRIBUTING.md](CONTRIBUTING.md)**
+
+before opening a pull request.
 
 ---
 
@@ -210,7 +231,11 @@ Please read CONTRIBUTING.md before opening a pull request.
 
 Please do not report vulnerabilities in public issues.
 
-Read SECURITY.md for responsible disclosure instructions.
+Read:
+
+👉 **[SECURITY.md](SECURITY.md)**
+
+for responsible disclosure instructions.
 
 ---
 
@@ -218,7 +243,21 @@ Read SECURITY.md for responsible disclosure instructions.
 
 This project follows a contributor code of conduct.
 
-Read CODE_OF_CONDUCT.md before participating.
+Read:
+
+👉 **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)**
+
+before participating.
+
+---
+
+## 💬 Support
+
+Need help or want to ask a non-sensitive question?
+
+Read:
+
+👉 **[SUPPORT.md](SUPPORT.md)**
 
 ---
 
@@ -226,7 +265,9 @@ Read CODE_OF_CONDUCT.md before participating.
 
 MIT License.
 
-See LICENSE.
+See:
+
+👉 **[LICENSE](LICENSE)**
 
 ---
 
@@ -234,7 +275,8 @@ See LICENSE.
 
 This checker is used by ClearHowGuide in the guide:
 
-How to Create a Strong Password
+**How to Create a Strong Password**
 
 Demo:
-https://clearhowguide.com/en/security/create-a-strong-password/#private-password-strength-checker
+
+👉 **https://clearhowguide.com/en/security/create-a-strong-password/#private-password-strength-checker**
